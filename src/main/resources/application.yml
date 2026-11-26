@@ -1,0 +1,25 @@
+
+spring:
+  application:
+    name: studentapi
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:db}:5432/${DB_NAME:studentdb}
+    username: ${DB_USERNAME:student}
+    password: ${DB_PASSWORD:student123}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+  endpoint:
+    health:
+      show-details: always
